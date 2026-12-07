@@ -112,9 +112,9 @@ data/*
 /assets/datapack/
 
 # project's configurations
-pumpkin.toml
+melon.toml
 nethernet-key.der
-.pumpkin-server-id
+.melon-server-id
 
 
 *.local.nbt

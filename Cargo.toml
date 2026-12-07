@@ -1,35 +1,35 @@
 [workspace]
 resolver = "3"
 members = [
-    "crates/pumpkin",
-    "crates/pumpkin-core",
-    "crates/pumpkin-api-macros",
-    "crates/pumpkin-auth",
-    "crates/pumpkin-codecs",
-    "crates/pumpkin-command",
-    "crates/pumpkin-config",
-    "crates/pumpkin-data",
-    "crates/pumpkin-scheduler",
-    "crates/pumpkin-gametest",
-    "crates/pumpkin-inventory",
-    "crates/pumpkin-macros",
-    "crates/pumpkin-nbt",
-    "crates/pumpkin-native-wit",
-    "crates/pumpkin-native-wit-macro",
-    "crates/pumpkin-plugin-api",
-    "crates/pumpkin-plugin-api-v0_2",
-    "crates/pumpkin-plugin-runtime",
-    "crates/pumpkin-plugin-utils",
-    "crates/pumpkin-protocol",
-    "crates/pumpkin-util",
-    "crates/pumpkin-wasm-host",
-    "crates/pumpkin-wasm-host-common",
-    "crates/pumpkin-wasm-host-v0_1",
-    "crates/pumpkin-wasm-host-v0_2",
-    "crates/pumpkin-world",
-    "tools/pumpkin-codegen",
-    "tools/pumpkin-fuzzer",
-    "tools/pumpkin-headless-client-bot",
+    "crates/melon",
+    "crates/melon-core",
+    "crates/melon-api-macros",
+    "crates/melon-auth",
+    "crates/melon-codecs",
+    "crates/melon-command",
+    "crates/melon-config",
+    "crates/melon-data",
+    "crates/melon-scheduler",
+    "crates/melon-gametest",
+    "crates/melon-inventory",
+    "crates/melon-macros",
+    "crates/melon-nbt",
+    "crates/melon-native-wit",
+    "crates/melon-native-wit-macro",
+    "crates/melon-plugin-api",
+    "crates/melon-plugin-api-v0_2",
+    "crates/melon-plugin-runtime",
+    "crates/melon-plugin-utils",
+    "crates/melon-protocol",
+    "crates/melon-util",
+    "crates/melon-wasm-host",
+    "crates/melon-wasm-host-common",
+    "crates/melon-wasm-host-v0_1",
+    "crates/melon-wasm-host-v0_2",
+    "crates/melon-world",
+    "tools/melon-codegen",
+    "tools/melon-fuzzer",
+    "tools/melon-headless-client-bot",
 ]
 
 # [workspace.lints.rust]
@@ -134,28 +134,28 @@ codegen-units = 1
 
 # The big library crates are mostly LLVM work before LTO. Fat LTO re-optimizes everything at the
 # final link, so splitting their own codegen here only speeds up the build.
-[profile.release.package.pumpkin-data]
+[profile.release.package.melon-data]
 codegen-units = 16
 
-[profile.release.package.pumpkin-core]
+[profile.release.package.melon-core]
 codegen-units = 16
 
-[profile.release.package.pumpkin-world]
+[profile.release.package.melon-world]
 codegen-units = 16
 
-[profile.release.package.pumpkin-protocol]
+[profile.release.package.melon-protocol]
 codegen-units = 16
 
-[profile.release.package.pumpkin-wasm-host]
+[profile.release.package.melon-wasm-host]
 codegen-units = 16
 
-[profile.release.package.pumpkin-wasm-host-common]
+[profile.release.package.melon-wasm-host-common]
 codegen-units = 16
 
-[profile.release.package.pumpkin-wasm-host-v0_1]
+[profile.release.package.melon-wasm-host-v0_1]
 codegen-units = 16
 
-[profile.release.package.pumpkin-wasm-host-v0_2]
+[profile.release.package.melon-wasm-host-v0_2]
 codegen-units = 16
 
 [profile.bench]
@@ -213,27 +213,27 @@ num-traits = { version = "0.2", default-features = false, features = ["std"] }
 p384 = { version = "0.14.0", default-features = false, features = ["std", "arithmetic", "pkcs8"] }
 phf = { version = "0.14.0", default-features = false, features = ["std"] }
 proc-macro2 = { version = "1.0", default-features = false, features = ["proc-macro"] }
-pumpkin-auth = { path = "crates/pumpkin-auth", default-features = false }
-pumpkin-codecs = { path = "crates/pumpkin-codecs", default-features = false }
-pumpkin-command = { path = "crates/pumpkin-command", default-features = false }
-pumpkin-config = { path = "crates/pumpkin-config", default-features = false }
-pumpkin-core = { path = "crates/pumpkin-core", default-features = false }
-pumpkin-data = { path = "crates/pumpkin-data", default-features = false }
-pumpkin-gametest = { path = "crates/pumpkin-gametest", default-features = false }
-pumpkin-inventory = { path = "crates/pumpkin-inventory", default-features = false }
-pumpkin-macros = { path = "crates/pumpkin-macros", default-features = false }
-pumpkin-nbt = { path = "crates/pumpkin-nbt", default-features = false }
-pumpkin-native-wit = { path = "crates/pumpkin-native-wit", default-features = false }
-pumpkin-native-wit-macro = { path = "crates/pumpkin-native-wit-macro", default-features = false }
-pumpkin-plugin-api = { path = "crates/pumpkin-plugin-api", default-features = false }
-pumpkin-plugin-runtime = { path = "crates/pumpkin-plugin-runtime", default-features = false }
-pumpkin-protocol = { path = "crates/pumpkin-protocol", default-features = false }
-pumpkin-util = { path = "crates/pumpkin-util", default-features = false }
-pumpkin-wasm-host = { path = "crates/pumpkin-wasm-host", default-features = false }
-pumpkin-wasm-host-common = { path = "crates/pumpkin-wasm-host-common", default-features = false }
-pumpkin-wasm-host-v0_1 = { path = "crates/pumpkin-wasm-host-v0_1", default-features = false }
-pumpkin-wasm-host-v0_2 = { path = "crates/pumpkin-wasm-host-v0_2", default-features = false }
-pumpkin-world = { path = "crates/pumpkin-world", default-features = false }
+melon-auth = { path = "crates/melon-auth", default-features = false }
+melon-codecs = { path = "crates/melon-codecs", default-features = false }
+melon-command = { path = "crates/melon-command", default-features = false }
+melon-config = { path = "crates/melon-config", default-features = false }
+melon-core = { path = "crates/melon-core", default-features = false }
+melon-data = { path = "crates/melon-data", default-features = false }
+melon-gametest = { path = "crates/melon-gametest", default-features = false }
+melon-inventory = { path = "crates/melon-inventory", default-features = false }
+melon-macros = { path = "crates/melon-macros", default-features = false }
+melon-nbt = { path = "crates/melon-nbt", default-features = false }
+melon-native-wit = { path = "crates/melon-native-wit", default-features = false }
+melon-native-wit-macro = { path = "crates/melon-native-wit-macro", default-features = false }
+melon-plugin-api = { path = "crates/melon-plugin-api", default-features = false }
+melon-plugin-runtime = { path = "crates/melon-plugin-runtime", default-features = false }
+melon-protocol = { path = "crates/melon-protocol", default-features = false }
+melon-util = { path = "crates/melon-util", default-features = false }
+melon-wasm-host = { path = "crates/melon-wasm-host", default-features = false }
+melon-wasm-host-common = { path = "crates/melon-wasm-host-common", default-features = false }
+melon-wasm-host-v0_1 = { path = "crates/melon-wasm-host-v0_1", default-features = false }
+melon-wasm-host-v0_2 = { path = "crates/melon-wasm-host-v0_2", default-features = false }
+melon-world = { path = "crates/melon-world", default-features = false }
 quote = { version = "1.0", default-features = false, features = ["proc-macro"] }
 rand = { version = "0.10.3", default-features = false, features = ["std", "std_rng", "thread_rng"] }
 rsa = { version = "0.10", default-features = false, features = ["std", "encoding", "pkcs1v15"] }

@@ -1,0 +1,21 @@
+[package]
+name = "melon-command"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+melon-util.workspace = true
+melon-protocol = { workspace = true, features = ["default"] }
+melon-data = { workspace = true, features = ["default"] }
+melon-nbt.workspace = true
+melon-codecs.workspace = true
+
+uuid.workspace = true
+rustc-hash.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

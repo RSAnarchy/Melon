@@ -2275,6 +2275,550 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7ebb8d8732c6a6df3d8f032a82911cfc747e00efb95cc46e8d0acd5b5b88570c"
 
 [[package]]
+name = "melon"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "clap",
+ "console-subscriber",
+ "libc",
+ "melon-config",
+ "melon-core",
+ "melon-data",
+ "melon-gametest",
+ "melon-util",
+ "melon-wasm-host",
+ "melon-world",
+ "rayon",
+ "rustls",
+ "tempfile",
+ "tokio",
+ "tracing",
+ "zip",
+]
+
+[[package]]
+name = "melon-api-macros"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "proc-macro-error2",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
+name = "melon-auth"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "base64 0.23.1",
+ "crypto-bigint",
+ "ecdsa",
+ "md5",
+ "p384",
+ "reqwest",
+ "rsa",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+ "thiserror 2.0.21",
+ "uuid",
+ "webpki-root-certs",
+]
+
+[[package]]
+name = "melon-codecs"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "serde_json",
+ "tracing",
+]
+
+[[package]]
+name = "melon-codegen"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "base64 0.23.1",
+ "flate2",
+ "heck",
+ "indexmap",
+ "md5",
+ "melon-nbt",
+ "melon-util",
+ "proc-macro2",
+ "quote",
+ "rayon",
+ "semver",
+ "serde",
+ "serde_json",
+ "serde_repr",
+ "syn 3.0.10",
+ "uuid",
+ "wit-encoder",
+]
+
+[[package]]
+name = "melon-command"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "melon-codecs",
+ "melon-data",
+ "melon-nbt",
+ "melon-protocol",
+ "melon-util",
+ "rustc-hash",
+ "serde_json",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "melon-config"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "melon-util",
+ "rand 0.10.3",
+ "serde",
+ "tempfile",
+ "toml",
+ "toml-spanner",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "melon-core"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "aes 0.9.4",
+ "arc-swap",
+ "async-trait",
+ "axum",
+ "base64 0.23.1",
+ "bitflags 2.13.2",
+ "bytes",
+ "colored",
+ "crossbeam",
+ "dashmap",
+ "ed25519-dalek",
+ "flate2",
+ "futures",
+ "hex",
+ "hmac 0.13.0",
+ "indexmap",
+ "libc",
+ "libloading",
+ "md5",
+ "melon-auth",
+ "melon-command",
+ "melon-config",
+ "melon-data",
+ "melon-gametest",
+ "melon-inventory",
+ "melon-macros",
+ "melon-nbt",
+ "melon-protocol",
+ "melon-util",
+ "melon-world",
+ "notify",
+ "png",
+ "rand 0.10.3",
+ "rayon",
+ "reqwest",
+ "rsa",
+ "rustc-hash",
+ "rustls",
+ "rustyline",
+ "serde",
+ "serde_json",
+ "serde_repr",
+ "sha1 0.11.0",
+ "sha2 0.11.1",
+ "subtle",
+ "sysinfo",
+ "tempfile",
+ "thiserror 2.0.21",
+ "time",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "tracing-subscriber",
+ "uuid",
+ "webrtc",
+ "xxhash-rust",
+]
+
+[[package]]
+name = "melon-data"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "crc32c",
+ "criterion",
+ "flate2",
+ "melon-nbt",
+ "melon-util",
+ "phf",
+ "rand 0.10.3",
+ "reqwest",
+ "rustls",
+ "serde",
+ "serde_json",
+ "tracing",
+ "zip",
+]
+
+[[package]]
+name = "melon-fuzzer"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "clap",
+ "colored",
+ "rand 0.10.3",
+ "tokio",
+]
+
+[[package]]
+name = "melon-gametest"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "async-trait",
+ "melon-data",
+ "melon-macros",
+ "melon-nbt",
+ "melon-util",
+ "melon-world",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+]
+
+[[package]]
+name = "melon-headless-client-bot"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "bytes",
+ "melon-config",
+ "melon-core",
+ "melon-data",
+ "melon-protocol",
+ "melon-util",
+ "rayon",
+ "rustls",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "uuid",
+]
+
+[[package]]
+name = "melon-inventory"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "melon-data",
+ "melon-nbt",
+ "melon-protocol",
+ "melon-util",
+ "rand 0.10.3",
+ "rustc-hash",
+ "thiserror 2.0.21",
+ "tracing",
+]
+
+[[package]]
+name = "melon-macros"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "heck",
+ "proc-macro-error2",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
+name = "melon-native-wit"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "libloading",
+ "melon-native-wit-macro",
+ "object",
+ "tokio",
+ "tracing",
+ "wasmtime",
+ "wit-component 0.264.0",
+ "wit-parser 0.264.0",
+]
+
+[[package]]
+name = "melon-native-wit-macro"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "anyhow",
+ "heck",
+ "indexmap",
+ "proc-macro2",
+ "syn 3.0.10",
+ "wit-bindgen-core",
+ "wit-component 0.264.0",
+ "wit-parser 0.264.0",
+]
+
+[[package]]
+name = "melon-nbt"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "bytes",
+ "criterion",
+ "flate2",
+ "melon-codecs",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "melon-plugin-api"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "postcard",
+ "serde_json",
+ "tracing",
+ "tracing-serde-structured",
+ "wit-bindgen 0.64.0",
+]
+
+[[package]]
+name = "melon-plugin-api-v0_2"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "postcard",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "tracing-serde-structured",
+ "wasmtime",
+ "wit-bindgen 0.64.0",
+]
+
+[[package]]
+name = "melon-plugin-runtime"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "futures",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "wasm-encoder 0.264.0",
+ "wasmtime",
+]
+
+[[package]]
+name = "melon-plugin-utils"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "ed25519-dalek",
+ "hex",
+ "melon-plugin-api",
+ "reqwest",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tracing",
+ "webpki-root-certs",
+]
+
+[[package]]
+name = "melon-protocol"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "aes 0.9.4",
+ "base64 0.23.1",
+ "bitflags 2.13.2",
+ "bytes",
+ "cfb8",
+ "flate2",
+ "melon-data",
+ "melon-macros",
+ "melon-nbt",
+ "melon-util",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
+name = "melon-scheduler"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "futures",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "melon-util"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "bytes",
+ "colored",
+ "criterion",
+ "dashmap",
+ "md5",
+ "melon-codecs",
+ "melon-nbt",
+ "num-traits",
+ "proc-macro2",
+ "quote",
+ "serde",
+ "serde_json",
+ "syn 3.0.10",
+ "thiserror 2.0.21",
+ "uuid",
+]
+
+[[package]]
+name = "melon-wasm-host"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "melon-core",
+ "melon-native-wit",
+ "melon-plugin-runtime",
+ "melon-wasm-host-common",
+ "melon-wasm-host-v0_1",
+ "melon-wasm-host-v0_2",
+ "tempfile",
+ "tokio",
+ "tracing",
+ "wasm-encoder 0.264.0",
+ "wasmtime",
+ "wasmtime-wasi",
+ "wasmtime-wasi-http",
+]
+
+[[package]]
+name = "melon-wasm-host-common"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "ed25519-dalek",
+ "hex",
+ "hyper",
+ "melon-auth",
+ "melon-core",
+ "melon-data",
+ "melon-inventory",
+ "melon-plugin-runtime",
+ "melon-util",
+ "melon-world",
+ "postcard",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "tracing-serde-structured",
+ "wasm-encoder 0.264.0",
+ "wasmparser 0.264.0",
+ "wasmtime",
+ "wasmtime-wasi",
+ "wasmtime-wasi-http",
+]
+
+[[package]]
+name = "melon-wasm-host-v0_1"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "bytes",
+ "melon-config",
+ "melon-core",
+ "melon-data",
+ "melon-inventory",
+ "melon-macros",
+ "melon-nbt",
+ "melon-protocol",
+ "melon-util",
+ "melon-wasm-host-common",
+ "melon-world",
+ "rand 0.10.3",
+ "serde_json",
+ "sysinfo",
+ "time",
+ "tokio",
+ "tracing",
+ "uuid",
+ "wasmtime",
+]
+
+[[package]]
+name = "melon-wasm-host-v0_2"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "bytes",
+ "melon-config",
+ "melon-core",
+ "melon-data",
+ "melon-inventory",
+ "melon-macros",
+ "melon-native-wit",
+ "melon-nbt",
+ "melon-protocol",
+ "melon-util",
+ "melon-wasm-host-common",
+ "melon-world",
+ "rand 0.10.3",
+ "serde_json",
+ "sysinfo",
+ "time",
+ "tokio",
+ "tracing",
+ "uuid",
+ "wasmtime",
+]
+
+[[package]]
+name = "melon-world"
+version = "0.2.2+26.3-26.63"
+dependencies = [
+ "arc-swap",
+ "bitflags 2.13.2",
+ "bytes",
+ "criterion",
+ "crossbeam",
+ "dashmap",
+ "flate2",
+ "futures",
+ "lz4-java-wrc",
+ "md5",
+ "melon-config",
+ "melon-data",
+ "melon-nbt",
+ "melon-util",
+ "rand 0.10.3",
+ "rayon",
+ "rustc-hash",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+ "slotmap",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "uuid",
+ "xxhash-rust",
+ "zrip",
+]
+
+[[package]]
 name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2950,550 +3494,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
-]
-
-[[package]]
-name = "pumpkin"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "clap",
- "console-subscriber",
- "libc",
- "pumpkin-config",
- "pumpkin-core",
- "pumpkin-data",
- "pumpkin-gametest",
- "pumpkin-util",
- "pumpkin-wasm-host",
- "pumpkin-world",
- "rayon",
- "rustls",
- "tempfile",
- "tokio",
- "tracing",
- "zip",
-]
-
-[[package]]
-name = "pumpkin-api-macros"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "proc-macro-error2",
- "proc-macro2",
- "quote",
- "syn 3.0.10",
-]
-
-[[package]]
-name = "pumpkin-auth"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "base64 0.23.1",
- "crypto-bigint",
- "ecdsa",
- "md5",
- "p384",
- "reqwest",
- "rsa",
- "rustls",
- "serde",
- "serde_json",
- "sha2 0.11.1",
- "thiserror 2.0.21",
- "uuid",
- "webpki-root-certs",
-]
-
-[[package]]
-name = "pumpkin-codecs"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "serde_json",
- "tracing",
-]
-
-[[package]]
-name = "pumpkin-codegen"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "base64 0.23.1",
- "flate2",
- "heck",
- "indexmap",
- "md5",
- "proc-macro2",
- "pumpkin-nbt",
- "pumpkin-util",
- "quote",
- "rayon",
- "semver",
- "serde",
- "serde_json",
- "serde_repr",
- "syn 3.0.10",
- "uuid",
- "wit-encoder",
-]
-
-[[package]]
-name = "pumpkin-command"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "pumpkin-codecs",
- "pumpkin-data",
- "pumpkin-nbt",
- "pumpkin-protocol",
- "pumpkin-util",
- "rustc-hash",
- "serde_json",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "pumpkin-config"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "pumpkin-util",
- "rand 0.10.3",
- "serde",
- "tempfile",
- "toml",
- "toml-spanner",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "pumpkin-core"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "aes 0.9.4",
- "arc-swap",
- "async-trait",
- "axum",
- "base64 0.23.1",
- "bitflags 2.13.2",
- "bytes",
- "colored",
- "crossbeam",
- "dashmap",
- "ed25519-dalek",
- "flate2",
- "futures",
- "hex",
- "hmac 0.13.0",
- "indexmap",
- "libc",
- "libloading",
- "md5",
- "notify",
- "png",
- "pumpkin-auth",
- "pumpkin-command",
- "pumpkin-config",
- "pumpkin-data",
- "pumpkin-gametest",
- "pumpkin-inventory",
- "pumpkin-macros",
- "pumpkin-nbt",
- "pumpkin-protocol",
- "pumpkin-util",
- "pumpkin-world",
- "rand 0.10.3",
- "rayon",
- "reqwest",
- "rsa",
- "rustc-hash",
- "rustls",
- "rustyline",
- "serde",
- "serde_json",
- "serde_repr",
- "sha1 0.11.0",
- "sha2 0.11.1",
- "subtle",
- "sysinfo",
- "tempfile",
- "thiserror 2.0.21",
- "time",
- "tokio",
- "tokio-util",
- "tracing",
- "tracing-subscriber",
- "uuid",
- "webrtc",
- "xxhash-rust",
-]
-
-[[package]]
-name = "pumpkin-data"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "crc32c",
- "criterion",
- "flate2",
- "phf",
- "pumpkin-nbt",
- "pumpkin-util",
- "rand 0.10.3",
- "reqwest",
- "rustls",
- "serde",
- "serde_json",
- "tracing",
- "zip",
-]
-
-[[package]]
-name = "pumpkin-fuzzer"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "clap",
- "colored",
- "rand 0.10.3",
- "tokio",
-]
-
-[[package]]
-name = "pumpkin-gametest"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "async-trait",
- "pumpkin-data",
- "pumpkin-macros",
- "pumpkin-nbt",
- "pumpkin-util",
- "pumpkin-world",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
-]
-
-[[package]]
-name = "pumpkin-headless-client-bot"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "bytes",
- "pumpkin-config",
- "pumpkin-core",
- "pumpkin-data",
- "pumpkin-protocol",
- "pumpkin-util",
- "rayon",
- "rustls",
- "serde_json",
- "tempfile",
- "tokio",
- "tokio-util",
- "uuid",
-]
-
-[[package]]
-name = "pumpkin-inventory"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "pumpkin-data",
- "pumpkin-nbt",
- "pumpkin-protocol",
- "pumpkin-util",
- "rand 0.10.3",
- "rustc-hash",
- "thiserror 2.0.21",
- "tracing",
-]
-
-[[package]]
-name = "pumpkin-macros"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "heck",
- "proc-macro-error2",
- "proc-macro2",
- "quote",
- "syn 3.0.10",
-]
-
-[[package]]
-name = "pumpkin-native-wit"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "libloading",
- "object",
- "pumpkin-native-wit-macro",
- "tokio",
- "tracing",
- "wasmtime",
- "wit-component 0.264.0",
- "wit-parser 0.264.0",
-]
-
-[[package]]
-name = "pumpkin-native-wit-macro"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "anyhow",
- "heck",
- "indexmap",
- "proc-macro2",
- "syn 3.0.10",
- "wit-bindgen-core",
- "wit-component 0.264.0",
- "wit-parser 0.264.0",
-]
-
-[[package]]
-name = "pumpkin-nbt"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "bytes",
- "criterion",
- "flate2",
- "pumpkin-codecs",
- "tempfile",
- "thiserror 2.0.21",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "pumpkin-plugin-api"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "postcard",
- "serde_json",
- "tracing",
- "tracing-serde-structured",
- "wit-bindgen 0.64.0",
-]
-
-[[package]]
-name = "pumpkin-plugin-api-v0_2"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "postcard",
- "serde_json",
- "tokio",
- "tracing",
- "tracing-serde-structured",
- "wasmtime",
- "wit-bindgen 0.64.0",
-]
-
-[[package]]
-name = "pumpkin-plugin-runtime"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "futures",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "wasm-encoder 0.264.0",
- "wasmtime",
-]
-
-[[package]]
-name = "pumpkin-plugin-utils"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "ed25519-dalek",
- "hex",
- "pumpkin-plugin-api",
- "reqwest",
- "rustls",
- "serde",
- "serde_json",
- "sha2 0.11.1",
- "tempfile",
- "thiserror 2.0.21",
- "tracing",
- "webpki-root-certs",
-]
-
-[[package]]
-name = "pumpkin-protocol"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "aes 0.9.4",
- "base64 0.23.1",
- "bitflags 2.13.2",
- "bytes",
- "cfb8",
- "flate2",
- "pumpkin-data",
- "pumpkin-macros",
- "pumpkin-nbt",
- "pumpkin-util",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "uuid",
-]
-
-[[package]]
-name = "pumpkin-scheduler"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "futures",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "pumpkin-util"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "bytes",
- "colored",
- "criterion",
- "dashmap",
- "md5",
- "num-traits",
- "proc-macro2",
- "pumpkin-codecs",
- "pumpkin-nbt",
- "quote",
- "serde",
- "serde_json",
- "syn 3.0.10",
- "thiserror 2.0.21",
- "uuid",
-]
-
-[[package]]
-name = "pumpkin-wasm-host"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "pumpkin-core",
- "pumpkin-native-wit",
- "pumpkin-plugin-runtime",
- "pumpkin-wasm-host-common",
- "pumpkin-wasm-host-v0_1",
- "pumpkin-wasm-host-v0_2",
- "tempfile",
- "tokio",
- "tracing",
- "wasm-encoder 0.264.0",
- "wasmtime",
- "wasmtime-wasi",
- "wasmtime-wasi-http",
-]
-
-[[package]]
-name = "pumpkin-wasm-host-common"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "ed25519-dalek",
- "hex",
- "hyper",
- "postcard",
- "pumpkin-auth",
- "pumpkin-core",
- "pumpkin-data",
- "pumpkin-inventory",
- "pumpkin-plugin-runtime",
- "pumpkin-util",
- "pumpkin-world",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "tracing-serde-structured",
- "wasm-encoder 0.264.0",
- "wasmparser 0.264.0",
- "wasmtime",
- "wasmtime-wasi",
- "wasmtime-wasi-http",
-]
-
-[[package]]
-name = "pumpkin-wasm-host-v0_1"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "bytes",
- "pumpkin-config",
- "pumpkin-core",
- "pumpkin-data",
- "pumpkin-inventory",
- "pumpkin-macros",
- "pumpkin-nbt",
- "pumpkin-protocol",
- "pumpkin-util",
- "pumpkin-wasm-host-common",
- "pumpkin-world",
- "rand 0.10.3",
- "serde_json",
- "sysinfo",
- "time",
- "tokio",
- "tracing",
- "uuid",
- "wasmtime",
-]
-
-[[package]]
-name = "pumpkin-wasm-host-v0_2"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "bytes",
- "pumpkin-config",
- "pumpkin-core",
- "pumpkin-data",
- "pumpkin-inventory",
- "pumpkin-macros",
- "pumpkin-native-wit",
- "pumpkin-nbt",
- "pumpkin-protocol",
- "pumpkin-util",
- "pumpkin-wasm-host-common",
- "pumpkin-world",
- "rand 0.10.3",
- "serde_json",
- "sysinfo",
- "time",
- "tokio",
- "tracing",
- "uuid",
- "wasmtime",
-]
-
-[[package]]
-name = "pumpkin-world"
-version = "0.2.2+26.3-26.63"
-dependencies = [
- "arc-swap",
- "bitflags 2.13.2",
- "bytes",
- "criterion",
- "crossbeam",
- "dashmap",
- "flate2",
- "futures",
- "lz4-java-wrc",
- "md5",
- "pumpkin-config",
- "pumpkin-data",
- "pumpkin-nbt",
- "pumpkin-util",
- "rand 0.10.3",
- "rayon",
- "rustc-hash",
- "serde",
- "serde_json",
- "sha2 0.11.1",
- "slotmap",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tokio-util",
- "tracing",
- "uuid",
- "xxhash-rust",
- "zrip",
 ]
 
 [[package]]

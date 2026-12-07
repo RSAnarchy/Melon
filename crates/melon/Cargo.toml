@@ -1,0 +1,44 @@
+[package]
+name = "melon"
+version.workspace = true
+description = "Empowering everyone to host fast and efficient Minecraft servers."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[package.metadata.tauri-winres]
+# FileDescription is handled as the Program name by Windows!
+FileDescription = "Melon"
+OriginalFilename = "melon.exe"
+LegalCopyright = "Copyright © 2026 Aleksander Medvedev"
+
+[dependencies]
+melon-core.workspace = true
+melon-wasm-host.workspace = true
+melon-config.workspace = true
+melon-data = { workspace = true, features = ["default"] }
+melon-gametest.workspace = true
+melon-util.workspace = true
+melon-world.workspace = true
+
+rayon.workspace = true
+clap.workspace = true
+zip.workspace = true
+rustls.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "signal"] }
+tracing.workspace = true
+console-subscriber = { workspace = true, optional = true }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies]
+libc.workspace = true
+
+[features]
+console-subscriber = ["dep:console-subscriber"]
+# Load plugins built against the v0.2 API. Off until the v0.2 ABI is finished.
+plugin-v0_2 = ["melon-wasm-host/v0_2"]
+
+[lints]
+workspace = true

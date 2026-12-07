@@ -1,0 +1,28 @@
+use melon_macros::melon_block;
+
+use crate::block::{
+    BlockBehaviour, OnLandedUponArgs, PathComputationType, UpdateEntityMovementAfterFallOnArgs,
+    stop_vertical_movement_after_fall,
+};
+
+#[melon_block("minecraft:honey_block")]
+pub struct HoneyBlock;
+
+impl BlockBehaviour for HoneyBlock {
+    fn on_landed_upon(&self, args: OnLandedUponArgs<'_>) {
+        args.entity
+            .cause_fall_damage(args.entity, args.fall_distance, 0.2);
+    }
+
+    fn update_entity_movement_after_fall_on(&self, args: UpdateEntityMovementAfterFallOnArgs<'_>) {
+        stop_vertical_movement_after_fall(args.entity);
+    }
+
+    fn is_pathfindable(
+        &self,
+        _state: &melon_data::BlockState,
+        _computation_type: PathComputationType,
+    ) -> bool {
+        false
+    }
+}

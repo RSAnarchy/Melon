@@ -2,7 +2,7 @@ FROM ubuntu:26.04
 
 ARG TARGETARCH
 ARG TARGETVARIANT
-ARG PUMPKIN_TAG=nightly
+ARG MELON_TAG=nightly
 ARG USE_X64_V3=auto
 
 RUN apt-get -o Acquire::Retries=3 update && \
@@ -20,26 +20,26 @@ RUN apt-get -o Acquire::Retries=3 update && \
         "arm64") BIN_ARCH="ARM64" ;; \
         *) echo "Unsupported architecture: ${TARGETARCH}" && exit 1 ;; \
     esac && \
-    if [ "${PUMPKIN_TAG}" = "latest" ]; then \
-        DOWNLOAD_URL="https://github.com/Pumpkin-MC/Pumpkin/releases/latest/download/pumpkin-${BIN_ARCH}-Linux"; \
+    if [ "${MELON_TAG}" = "latest" ]; then \
+        DOWNLOAD_URL="https://github.com/MelonRS/MelonRS/releases/latest/download/melon-${BIN_ARCH}-Linux"; \
     else \
-        DOWNLOAD_URL="https://github.com/Pumpkin-MC/Pumpkin/releases/download/${PUMPKIN_TAG}/pumpkin-${BIN_ARCH}-Linux"; \
+        DOWNLOAD_URL="https://github.com/MelonRS/MelonRS/releases/download/${MELON_TAG}/melon-${BIN_ARCH}-Linux"; \
     fi && \
-    curl -fsSL --retry 3 "${DOWNLOAD_URL}" -o /usr/local/bin/pumpkin && \
-    chmod +x /usr/local/bin/pumpkin && \
+    curl -fsSL --retry 3 "${DOWNLOAD_URL}" -o /usr/local/bin/melon && \
+    chmod +x /usr/local/bin/melon && \
     apt-get purge -y --auto-remove curl && \
     rm -rf /var/lib/apt/lists/* && \
-    groupadd -g 2613 pumpkin && \
-    useradd -u 2613 -g pumpkin -m -d /pumpkin pumpkin && \
-    chown -R pumpkin:pumpkin /pumpkin
+    groupadd -g 2613 melon && \
+    useradd -u 2613 -g melon -m -d /melon melon && \
+    chown -R melon:melon /melon
 
-WORKDIR /pumpkin
-USER pumpkin:pumpkin
+WORKDIR /melon
+USER melon:melon
 
 ENV RUST_BACKTRACE=1
 EXPOSE 25565 19132 19132/udp
 
-ENTRYPOINT [ "pumpkin" ]
+ENTRYPOINT [ "melon" ]
 
 HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
     CMD nc -z 127.0.0.1 25565 || exit 1
